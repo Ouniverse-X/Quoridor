@@ -1,0 +1,69 @@
+{
+  "schema_version": "qdr-loop-config-v1",
+  "generations": 5,
+  "device": "cuda:1",
+  "autocast": true,
+  "replay_max_generations": 5,
+  "replay_max_samples": 250000,
+  "paths": {
+    "best_checkpoint": "checkpoints/best.pt",
+    "candidate_dir": "checkpoints/candidates",
+    "replay_dir": "data/replay",
+    "bootstrap_dir": "data/bootstrap",
+    "log_dir": "logs/training",
+    "state_file": "logs/training/state.json"
+  },
+  "bootstrap": {
+    "enabled": true,
+    "games": 64,
+    "max_plies": 256,
+    "seed": 7,
+    "strategy": "heuristic",
+    "max_wall_candidates": 24,
+    "train_epochs": 10,
+    "train_steps": 500,
+    "batch_size": 1024,
+    "model_channels": 64,
+    "model_blocks": 4
+  },
+  "self_play": {
+    "games": 64,
+    "simulations": 128,
+    "max_plies": 256,
+    "seed": 1000,
+    "temperature": 1.0,
+    "temperature_cutoff": 30,
+    "c_puct": 1.5,
+    "root_dirichlet_noise": true,
+    "dirichlet_alpha": 0.3,
+    "dirichlet_epsilon": 0.25,
+    "workers": 1
+  },
+  "training": {
+    "epochs": 10,
+    "max_steps": 500,
+    "batch_size": 1024,
+    "num_workers": 4,
+    "learning_rate": 0.001,
+    "weight_decay": 0.0001,
+    "value_loss_weight": 1.0,
+    "grad_clip": 1.0,
+    "warmup_steps": null,
+    "min_lr_ratio": 0.1,
+    "mirror_probability": 0.5,
+    "checkpoint_interval_steps": 100
+  },
+  "arena": {
+    "games": 40,
+    "simulations": 128,
+    "max_plies": 512,
+    "seed": 2000,
+    "bootstrap_resamples": 2000,
+    "confidence": 0.95
+  },
+  "promotion": {
+    "min_score_rate": 0.55,
+    "min_ci_lower": 0.5,
+    "min_games": 40
+  }
+}
